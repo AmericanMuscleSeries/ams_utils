@@ -62,8 +62,6 @@ class Help(commands.Cog):
         embed.add_field(name='/reginfo', value='Shows a driver\'s registration info', inline=False)
         embed.add_field(name='/registrations', value='Produces all registered drivers\' info (JSON)', inline=False)
         embed.add_field(name='/set_number', value='Sets a driver\'s number', inline=False)
-        embed.add_field(name='/wipe_roles', value='Clears division, unpaid, and driver roles. (BE CAREFUL)',
-                        inline=False)
 
         return embed
 
