@@ -17,17 +17,19 @@ class SeasonSetup(commands.Cog):
 
     @app_commands.command(description='Clears division and driver roles.')
     @app_commands.checks.has_any_role(*const.ADMIN_ROLES)
+    @app_commands.guild_only()
     async def wipe_roles(self, interaction: discord.Interaction) -> None:
         await interaction.response.defer(ephemeral=True)
         await self.clear_wipeable_roles(interaction)
         await self.move_drivers(interaction)
-        await interaction.followup.send("Role clearing completed.", ephemeral=True)
+        await interaction.followup.send('Role clearing completed.', ephemeral=True)
 
     async def clear_wipeable_roles(self, interaction: discord.Interaction) -> None:
         guild = interaction.guild
+        log.info(f'Roles to wipe: {const.ROLES_TO_WIPE}')
 
         for role_id in const.ROLES_TO_WIPE:
-            role = guild.get_role(role_id)
+            role = discord.utils.get(guild.roles, id=int(role_id))
 
             for member in list(role.members):
                 try:
@@ -43,7 +45,7 @@ class SeasonSetup(commands.Cog):
     async def move_drivers(self, interaction: discord.Interaction) -> None:
         guild = interaction.guild
         driver_role = discord.utils.get(guild.roles, name='drivers')
-        return_role = const.RETURN_DRIVER_ROLE
+        return_role = discord.utils.get(guild.roles, id=int(const.RETURN_DRIVER_ROLE))
 
         for member in list(driver_role.members):
             try:
