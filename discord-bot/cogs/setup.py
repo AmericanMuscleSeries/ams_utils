@@ -9,7 +9,7 @@ from discord.ext import commands
 log = logging.getLogger('discord')
 
 
-class RegistrationMod(commands.Cog):
+class SeasonSetup(commands.Cog):
     def __init__(self, bot):
         log.info(f'{__name__} initializing')
         self.bot = bot
