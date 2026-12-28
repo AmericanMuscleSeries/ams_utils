@@ -65,5 +65,6 @@ class RegistrationModal(discord.ui.Modal, title='AMS Registration'):
                 await member.add_roles(div_role)
         
         driver_role = discord.utils.get(interaction.guild.roles, name='drivers')
-        unpaid_role = discord.utils.get(interaction.guild.roles, name='unpaid')
-        await member.add_roles(driver_role, unpaid_role)
+        # unpaid_role = discord.utils.get(interaction.guild.roles, name='unpaid')
+        # await member.add_roles(driver_role, unpaid_role)
+        await member.add_roles(driver_role)
