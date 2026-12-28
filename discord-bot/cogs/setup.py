@@ -16,7 +16,7 @@ class SeasonSetup(commands.Cog):
 
 
     @app_commands.command(description='Clears division and driver roles.')
-    @app_commands.checks.has_any_role(*const.ADMIN_ROLES)
+    @app_commands.checks.has_any_role('Bot Boyfriend')
     @app_commands.guild_only()
     async def wipe_roles(self, interaction: discord.Interaction) -> None:
         await interaction.response.defer(ephemeral=True)
