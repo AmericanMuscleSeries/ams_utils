@@ -42,6 +42,7 @@ class Help(commands.Cog):
             embed.add_field(name='/helpp', value='Shows help message publicly', inline=False)
             embed.add_field(name='/help_admin', value='Display message showing admin commands', inline=False)
             embed.add_field(name='/help_broadcast', value='Display broadcast helper commands', inline=False)
+            embed.add_field(name='/help_broadcast', value='Display broadcast helper commands', inline=False)
 
         return embed
     
@@ -61,6 +62,8 @@ class Help(commands.Cog):
         embed.add_field(name='/reginfo', value='Shows a driver\'s registration info', inline=False)
         embed.add_field(name='/registrations', value='Produces all registered drivers\' info (JSON)', inline=False)
         embed.add_field(name='/set_number', value='Sets a driver\'s number', inline=False)
+        embed.add_field(name='/wipe_roles', value='Clears division, unpaid, and driver roles. (BE CAREFUL)',
+                        inline=False)
 
         return embed
 
