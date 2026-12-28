@@ -42,6 +42,7 @@ class Help(commands.Cog):
             embed.add_field(name='/helpp', value='Shows help message publicly', inline=False)
             embed.add_field(name='/help_admin', value='Display message showing admin commands', inline=False)
             embed.add_field(name='/help_broadcast', value='Display broadcast helper commands', inline=False)
+            embed.add_field(name='/help_broadcast', value='Display broadcast helper commands', inline=False)
 
         return embed
     
