@@ -56,3 +56,7 @@ class SeasonSetup(commands.Cog):
                 await interaction.followup.send(message, ephemeral=True)
             except discord.HTTPException:
                 continue
+
+
+async def setup(bot):
+    await bot.add_cog(SeasonSetup(bot))
